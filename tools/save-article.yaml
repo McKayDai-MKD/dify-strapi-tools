@@ -1,0 +1,82 @@
+identity:
+  name: "save-article"
+  author: "mckay"
+  label:
+    en_US: "save article"
+    zh_Hans: "保存文章"
+    pt_BR: "save article"
+description:
+  human:
+    en_US: "save article"
+    zh_Hans: "保存文章"
+    pt_BR: "save article"
+  llm: "保存文章"
+parameters:
+  - name: strapi_url
+    type: string
+    required: true
+    label:
+      en_US: strapi url
+      zh_Hans: strapi url
+      pt_BR: strapi url
+    human_description:
+      en_US: "strapi url"
+      zh_Hans: "strapi url"
+      pt_BR: "strapi url"
+    llm_description: "strapi url"
+    form: llm
+  - name: strapi_token
+    type: string
+    required: true
+    label:
+      en_US: strapi token
+      zh_Hans: strapi token
+      pt_BR: strapi token
+    human_description:
+      en_US: "strapi token"
+      zh_Hans: "strapi token"
+      pt_BR: "strapi token"
+    llm_description: "strapi token"
+    form: llm
+  - name: agentDocumentId
+    type: string
+    required: true
+    label:
+      en_US: AI Agent DocumentID
+      zh_Hans: AI Agent DocumentID
+      pt_BR: AI Agent DocumentID
+    human_description:
+      en_US: "AI Agent DocumentID"
+      zh_Hans: "AI Agent DocumentID"
+      pt_BR: "AI Agent DocumentID"
+    llm_description: "AI Agent DocumentID"
+    form: llm
+  - name: articleJSONStr
+    type: string
+    required: true
+    label:
+      en_US: Extracted Articled JSON string
+      zh_Hans: 大模型抽取完元素的JSON string
+      pt_BR: Extracted Articled JSON string
+    human_description:
+      en_US: "Extracted Articled JSON string"
+      zh_Hans: "大模型抽取完元素的JSON string"
+      pt_BR: "Extracted Articled JSON string"
+    llm_description: "大模型抽取完元素的JSON string"
+    form: llm
+  - name: imagePromptJSONStr
+    type: string
+    required: true
+    label:
+      en_US: Extracted Image JSON string
+      zh_Hans: 大模型抽取完的图片提示词JSON string
+      pt_BR: Extracted Image JSON string
+    human_description:
+      en_US: "Extracted Image JSON string"
+      zh_Hans: "大模型抽取完的图片提示词JSON string"
+      pt_BR: "Extracted Image JSON string"
+    llm_description: "大模型抽取完的图片提示词JSON string"
+    form: llm
+extra:
+  python:
+    source: tools/save-article.py

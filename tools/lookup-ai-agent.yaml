@@ -1,0 +1,67 @@
+identity:
+  name: "lookup-ai-agent"
+  author: "mckay"
+  label:
+    en_US: "lookup-ai-agent"
+    zh_Hans: "找指定智能体"
+    pt_BR: "lookup-ai-agent"
+description:
+  human:
+    en_US: "lookup-ai-agent"
+    zh_Hans: "找指定智能体"
+    pt_BR: "lookup-ai-agent"
+  llm: "根据指定的名称找智能体"
+parameters:
+  - name: strapi_url
+    type: string
+    required: true
+    label:
+      en_US: strapi url
+      zh_Hans: strapi url
+      pt_BR: strapi url
+    human_description:
+      en_US: "strapi url"
+      zh_Hans: "strapi url"
+      pt_BR: "strapi url"
+    llm_description: "strapi url"
+    form: llm
+  - name: strapi_token
+    type: string
+    required: true
+    label:
+      en_US: strapi token
+      zh_Hans: strapi token
+      pt_BR: strapi token
+    human_description:
+      en_US: "strapi token"
+      zh_Hans: "strapi token"
+      pt_BR: "strapi token"
+    llm_description: "strapi token"
+    form: llm
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: Agent Name
+      zh_Hans: 智能体名称
+      pt_BR: Agent Name
+    human_description:
+      en_US: "Agent Name"
+      zh_Hans: "智能体名称"
+      pt_BR: "Agent Name"
+    llm_description: "智能体名称"
+    form: llm
+output_schema:
+  type: object
+  properties:
+    DocumentID:
+      type: string
+    Title:
+      type: string
+    GenerateArticlePrompt:
+      type: string
+    SuggestionPrompt:
+      type: string
+extra:
+  python:
+    source: tools/lookup-ai-agent.py

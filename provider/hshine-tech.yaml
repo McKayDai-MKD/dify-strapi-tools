@@ -1,0 +1,22 @@
+identity:
+  author: "mckay"
+  name: "hshine-tech"
+  label:
+    en_US: "HShineTech"
+    zh_Hans: "HShineTech"
+  description:
+    en_US: "HShineTech"
+    zh_Hans: "HShineTech"
+  icon: "icon.svg"
+tools:
+#  - tools/save-llm-requirement-analysis.yaml
+#  - tools/save-llm-formula-generation.yaml
+  - tools/save-article.yaml
+  - tools/save-article-content.yaml
+  - tools/save-article-images.yaml
+  - tools/extract-thinking-output.yaml
+  - tools/lookup-ai-agent.yaml
+  - tools/lookup-article.yaml
+extra:
+  python:
+    source: provider/hshine-tech.py

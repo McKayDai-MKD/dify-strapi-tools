@@ -1,0 +1,69 @@
+identity:
+  name: "save-article-content"
+  author: "mckay"
+  label:
+    en_US: "save article content"
+    zh_Hans: "保存文章内容"
+    pt_BR: "save article content"
+description:
+  human:
+    en_US: "save article content"
+    zh_Hans: "保存文章Content"
+    pt_BR: "save article content"
+  llm: "保存文章内容(只更新文章的Content属性)"
+parameters:
+  - name: strapi_url
+    type: string
+    required: true
+    label:
+      en_US: strapi url
+      zh_Hans: strapi url
+      pt_BR: strapi url
+    human_description:
+      en_US: "strapi url"
+      zh_Hans: "strapi url"
+      pt_BR: "strapi url"
+    llm_description: "strapi url"
+    form: llm
+  - name: strapi_token
+    type: string
+    required: true
+    label:
+      en_US: strapi token
+      zh_Hans: strapi token
+      pt_BR: strapi token
+    human_description:
+      en_US: "strapi token"
+      zh_Hans: "strapi token"
+      pt_BR: "strapi token"
+    llm_description: "strapi token"
+    form: llm
+  - name: DocumentID
+    type: string
+    required: true
+    label:
+      en_US: Article DocumentID
+      zh_Hans: 文章DocumentID
+      pt_BR: Article DocumentID
+    human_description:
+      en_US: "Article DocumentID"
+      zh_Hans: "文章DocumentID"
+      pt_BR: "Article DocumentID"
+    llm_description: "Article DocumentID"
+    form: llm
+  - name: Content
+    type: string
+    required: true
+    label:
+      en_US: Content
+      zh_Hans: Content
+      pt_BR: Content
+    human_description:
+      en_US: "Content"
+      zh_Hans: "Content"
+      pt_BR: "Content"
+    llm_description: "Content"
+    form: llm
+extra:
+  python:
+    source: tools/save-article-content.py

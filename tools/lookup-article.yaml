@@ -1,0 +1,71 @@
+identity:
+  name: "lookup-article"
+  author: "mckay"
+  label:
+    en_US: "lookup-article"
+    zh_Hans: "找指定文章"
+    pt_BR: "lookup-article"
+description:
+  human:
+    en_US: "lookup-article"
+    zh_Hans: "找指定文章"
+    pt_BR: "lookup-article"
+  llm: "根据documentId找指定文章"
+parameters:
+  - name: strapi_url
+    type: string
+    required: true
+    label:
+      en_US: strapi url
+      zh_Hans: strapi url
+      pt_BR: strapi url
+    human_description:
+      en_US: "strapi url"
+      zh_Hans: "strapi url"
+      pt_BR: "strapi url"
+    llm_description: "strapi url"
+    form: llm
+  - name: strapi_token
+    type: string
+    required: true
+    label:
+      en_US: strapi token
+      zh_Hans: strapi token
+      pt_BR: strapi token
+    human_description:
+      en_US: "strapi token"
+      zh_Hans: "strapi token"
+      pt_BR: "strapi token"
+    llm_description: "strapi token"
+    form: llm
+  - name: documentId
+    type: string
+    required: true
+    label:
+      en_US: DocumentID
+      zh_Hans: 文章的documentId
+      pt_BR: DocumentID
+    human_description:
+      en_US: "DocumentID"
+      zh_Hans: "文章的documentId"
+      pt_BR: "DocumentID"
+    llm_description: "文章的documentId"
+    form: llm
+output_schema:
+  type: object
+  properties:
+    DocumentID:
+      type: string
+    Title:
+      type: string
+    Content:
+      type: string
+    ProcessStatus:
+      type: string
+    AIAgentDocumentID:
+      type: string
+    AIAgentName:
+      type: string
+extra:
+  python:
+    source: tools/lookup-article.py

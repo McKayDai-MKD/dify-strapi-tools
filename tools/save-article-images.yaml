@@ -1,0 +1,69 @@
+identity:
+  name: "save-article-images"
+  author: "mckay"
+  label:
+    en_US: "save article images"
+    zh_Hans: "保存文章图片"
+    pt_BR: "save article images"
+description:
+  human:
+    en_US: "save article images"
+    zh_Hans: "保存文章图片"
+    pt_BR: "save article images"
+  llm: "保存文章图片"
+parameters:
+  - name: strapi_url
+    type: string
+    required: true
+    label:
+      en_US: strapi url
+      zh_Hans: strapi url
+      pt_BR: strapi url
+    human_description:
+      en_US: "strapi url"
+      zh_Hans: "strapi url"
+      pt_BR: "strapi url"
+    llm_description: "strapi url"
+    form: llm
+  - name: strapi_token
+    type: string
+    required: true
+    label:
+      en_US: strapi token
+      zh_Hans: strapi token
+      pt_BR: strapi token
+    human_description:
+      en_US: "strapi token"
+      zh_Hans: "strapi token"
+      pt_BR: "strapi token"
+    llm_description: "strapi token"
+    form: llm
+  - name: DocumentID
+    type: string
+    required: true
+    label:
+      en_US: Article DocumentID
+      zh_Hans: Article DocumentID
+      pt_BR: Article DocumentID
+    human_description:
+      en_US: "Article DocumentID"
+      zh_Hans: "Article DocumentID"
+      pt_BR: "Article DocumentID"
+    llm_description: "Article DocumentID"
+    form: llm
+  - name: ImagePromptJSONStr
+    type: string
+    required: true
+    label:
+      en_US: Extracted Image JSON string
+      zh_Hans: 大模型抽取完的图片提示词JSON string
+      pt_BR: Extracted Image JSON string
+    human_description:
+      en_US: "Extracted Image JSON string"
+      zh_Hans: "大模型抽取完的图片提示词JSON string"
+      pt_BR: "Extracted Image JSON string"
+    llm_description: "大模型抽取完的图片提示词JSON string"
+    form: llm
+extra:
+  python:
+    source: tools/save-article-images.py

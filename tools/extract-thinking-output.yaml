@@ -1,0 +1,37 @@
+identity:
+  name: "extract-thinking-output"
+  author: "mckay"
+  label:
+    en_US: "extract-thinking-output"
+    zh_Hans: "解析大模型输出（thinking, result切分）"
+    pt_BR: "extract-thinking-output"
+description:
+  human:
+    en_US: "extract-thinking-output"
+    zh_Hans: "解析大模型输出（thinking, result切分）"
+    pt_BR: "extract-thinking-output"
+  llm: "解析大模型输出（thinking, result的切分）"
+parameters:
+  - name: fullLLMOutput
+    type: string
+    required: true
+    label:
+      en_US: Full LLM Output
+      zh_Hans: 完整的大模型输出
+      pt_BR: Full LLM Output
+    human_description:
+      en_US: "Full LLM Output"
+      zh_Hans: "完整的大模型输出"
+      pt_BR: "Full LLM Output"
+    llm_description: "完整的大模型输出"
+    form: llm
+output_schema:
+  type: object
+  properties:
+    think:
+      type: string
+    output:
+      type: string
+extra:
+  python:
+    source: tools/extract-thinking-output.py
