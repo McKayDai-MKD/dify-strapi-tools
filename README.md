@@ -23,6 +23,22 @@ One detail worth mentioning: LLMs like to wrap JSON in ` ```json ` fences no mat
 you ask them not to. Every tool here strips those before parsing, so a stray fence doesn't fail
 the whole run.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    A["Dify workflow<br/>article / images / translate"] -->|"tool call"| B["dify-strapi-tools<br/>save-article · save-content · save-images"]
+    B -->|"POST /api/article-generateds"| C["Strapi"]
+    B -->|"POST /api/text-to-images"| D["image prompt queue"]
+    C --> E["editor reviews the draft"]
+    D --> F["image generator fills url"]
+    F --> C
+    G["lookup-article / lookup-ai-agent"] -.->|"read back"| C
+```
+
+The `save-*` tools strip ` ```json ` fences before parsing — LLMs add them regardless of the
+prompt, and a stray fence used to fail the whole run.
+
 ## Tools
 
 | Tool | What it does |
